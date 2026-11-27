@@ -1,56 +1,65 @@
 <div class="table-wrapper">
-  <p class="table-caption"><strong>Table 1.</strong> Quantitative comparison on Neural 3D dataset. In the Colmap column, SA denotes 'Sparse point cloud for All frames' and D0 denotes 'Dense point cloud for the 0th frame'. Following the original STG paper, which reports training six models for every 50 frames, we provide results for both the multi-model approach and a single-model approach trained on the full 300-frame sequence.</p>
+  <p class="table-caption"><strong>Table 1.</strong> Quantitative comparison on Neural 3D. Init.: initialization. SA: sparse COLMAP on all frames, D0: dense COLMAP on the first frame, FF: our feed-forward initialization on the first frame, MVR: Multi-View Ray Relocation. Times are in minutes. All methods are trained and evaluated on an RTX 5090, and FPS is additionally measured on a Jetson AGX Orin. The <span class="c1">&nbsp;best&nbsp;</span>, <span class="c2">&nbsp;second-best&nbsp;</span>, and <span class="c3">&nbsp;third-best&nbsp;</span> results are highlighted.</p>
   <div class="table-scroll">
     <table class="results-table">
       <thead>
         <tr>
-          <th class="th-left">Method</th>
-          <th>Colmap</th>
-          <th>Preproc. Time ↓</th>
-          <th>PSNR ↑</th><th>SSIM ↑</th><th>LPIPS ↓</th>
-          <th>Train Time ↓</th><th>FPS ↑</th><th>Storage ↓</th><th>Frames</th>
+          <th class="th-left">Method</th><th>Init.</th>
+          <th>PSNR ↑</th><th>SSIM ↑</th><th>LPIPS ↓</th><th>Init. Time ↓</th><th>Train Time ↓</th><th>Total Time ↓</th><th>FPS ↑ (5090)</th><th>FPS ↑ (Orin)</th>
         </tr>
       </thead>
       <tbody>
         <tr>
-          <td class="method-name">4DGS</td><td>D0</td><td>6 mins</td>
-          <td>28.72</td><td>0.9306</td><td>0.1528</td>
-          <td>33 mins</td><td>98</td><td class="c3">40.3</td><td>300</td>
+          <td class="method-name">STG</td><td>SA</td>
+          <td class="c3">30.70</td><td class="c1"><strong>0.940</strong></td><td>0.057</td><td>15.9</td><td>27.2</td><td>43.1</td><td class="c3">483.7</td><td class="c3">35.6</td>
         </tr>
         <tr>
-          <td class="method-name">STG</td><td>SA</td><td>25 mins</td>
-          <td class="c3">31.75</td><td>0.9473</td><td>0.1423</td>
-          <td>2h 43mins</td><td class="c3">683</td><td>127.5</td><td>50×6</td>
+          <td class="method-name">Taylor</td><td>SA</td>
+          <td>29.53</td><td>0.927</td><td>0.078</td><td>15.9</td><td>81.8</td><td>97.7</td><td>62.5</td><td>4.9</td>
         </tr>
         <tr>
-          <td class="method-name">STG</td><td>SA</td><td>25 mins</td>
-          <td>31.46</td><td>0.9432</td><td>0.1474</td>
-          <td>29 mins</td><td>532</td><td>54.0</td><td>300</td>
+          <td class="method-name">4DGS</td><td>D0</td>
+          <td>30.09</td><td>0.929</td><td>0.065</td><td>5.9</td><td>32.1</td><td>38.0</td><td>172.1</td><td>18.0</td>
         </tr>
         <tr>
-          <td class="method-name">TaylorG</td><td>SA</td><td>25 mins</td>
-          <td>29.80</td><td class="c1"><strong>0.9558</strong></td><td>0.1597</td>
-          <td>9 hours</td><td>125</td><td>205.7</td><td>300</td>
+          <td class="method-name">Swift4D</td><td>D0</td>
+          <td>29.74</td><td>0.932</td><td>0.055</td><td>11.1</td><td>26.6</td><td>37.7</td><td>155.1</td><td>16.1</td>
         </tr>
         <tr>
-          <td class="method-name">Swift4D</td><td>D0</td><td>18 mins</td>
-          <td>29.93</td><td>0.9383</td><td class="c3">0.1370</td>
-          <td class="c3">19 mins</td><td>273</td><td>141.2</td><td>300</td>
+          <td class="method-name">DeGauss</td><td>D0</td>
+          <td>29.96</td><td>0.935</td><td>0.060</td><td>5.9</td><td>124.7</td><td>130.6</td><td>96.3</td><td>14.9</td>
         </tr>
         <tr>
-          <td class="method-name">DeGauss</td><td>D0</td><td>6 mins</td>
-          <td>30.16</td><td>0.9357</td><td>0.1430</td>
-          <td>1h 27mins</td><td>95</td><td>117.5</td><td>300</td>
+          <td class="method-name">RT-4DGS</td><td>D0</td>
+          <td>29.56</td><td>0.935</td><td>0.059</td><td>5.9</td><td>240.9</td><td>246.8</td><td>97.4</td><td>11.3</td>
+        </tr>
+        <tr class="group-start">
+          <td class="method-name">STG</td><td>FF</td>
+          <td>29.90</td><td>0.933</td><td>0.069</td><td>0.1</td><td class="c3">24.4</td><td class="c3">24.5</td><td>483.2</td><td>32.2</td>
+        </tr>
+        <tr>
+          <td class="method-name">Taylor</td><td>FF</td>
+          <td>29.85</td><td>0.926</td><td>0.076</td><td>0.1</td><td>71.3</td><td>71.4</td><td>66.7</td><td>5.8</td>
+        </tr>
+        <tr>
+          <td class="method-name">4DGS</td><td>FF</td>
+          <td>30.28</td><td>0.926</td><td>0.072</td><td>0.1</td><td>33.1</td><td>33.2</td><td>153.0</td><td>15.8</td>
+        </tr>
+        <tr>
+          <td class="method-name">Swift4D</td><td>FF</td>
+          <td>30.30</td><td class="c3">0.937</td><td class="c3">0.051</td><td>5.2</td><td>26.5</td><td>31.7</td><td>147.7</td><td>14.4</td>
+        </tr>
+        <tr>
+          <td class="method-name">DeGauss</td><td>FF</td>
+          <td>30.48</td><td class="c3">0.937</td><td>0.056</td><td>0.1</td><td>121.4</td><td>121.5</td><td>95.4</td><td>14.8</td>
         </tr>
         <tr class="ours-row">
-          <td class="method-name">OURS-35K</td><td>✗</td><td><strong>4 sec</strong></td>
-          <td class="c2">32.35</td><td class="c3">0.9480</td><td class="c2">0.1295</td>
-          <td class="c1"><strong>10 mins</strong></td><td class="c1"><strong>766</strong></td><td class="c1"><strong>23.1</strong></td><td>300</td>
+          <td class="method-name">Ours</td><td>D0</td>
+          <td class="c1"><strong>30.91</strong></td><td class="c2">0.939</td><td class="c2">0.050</td><td>6.7</td><td class="c1"><strong>9.3</strong></td><td class="c2">16.0</td><td class="c1"><strong>2025.0</strong></td><td class="c1"><strong>307.4</strong></td>
         </tr>
         <tr>
-          <td class="method-name">OURS-45K</td><td>✗</td><td><strong>4 sec</strong></td>
-          <td class="c1"><strong>32.72</strong></td><td class="c2">0.9502</td><td class="c1"><strong>0.1221</strong></td>
-          <td class="c2">14 mins</td><td class="c2">755</td><td class="c2">23.7</td><td>300</td>
+          <td class="method-name">Ours</td><td>FF+MVR</td>
+          <td class="c2">30.83</td><td>0.932</td><td class="c1"><strong>0.045</strong></td><td>0.7</td><td class="c2">9.6</td><td class="c1"><strong>10.3</strong></td><td class="c2">1926.2</td><td class="c2">280.0</td>
         </tr>
       </tbody>
     </table>

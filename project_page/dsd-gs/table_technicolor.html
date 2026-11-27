@@ -1,0 +1,67 @@
+<div class="table-wrapper">
+  <p class="table-caption"><strong>Table 2.</strong> Quantitative comparison on Technicolor. Init.: initialization. SA: sparse COLMAP on all frames, D0: dense COLMAP on the first frame, FF: our feed-forward initialization on the first frame, MVR: Multi-View Ray Relocation. Times are in minutes. All methods are trained and evaluated on an RTX 5090, and FPS is additionally measured on a Jetson AGX Orin. The <span class="c1">&nbsp;best&nbsp;</span>, <span class="c2">&nbsp;second-best&nbsp;</span>, and <span class="c3">&nbsp;third-best&nbsp;</span> results are highlighted.</p>
+  <div class="table-scroll">
+    <table class="results-table">
+      <thead>
+        <tr>
+          <th class="th-left">Method</th><th>Init.</th>
+          <th>PSNR ↑</th><th>SSIM ↑</th><th>LPIPS ↓</th><th>Init. Time ↓</th><th>Train Time ↓</th><th>Total Time ↓</th><th>FPS ↑ (5090)</th><th>FPS ↑ (Orin)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="method-name">STG</td><td>SA</td>
+          <td class="c2">31.83</td><td class="c2">0.906</td><td class="c2">0.104</td><td>20.0</td><td>60.4</td><td>80.4</td><td>205.8</td><td>12.9</td>
+        </tr>
+        <tr>
+          <td class="method-name">Taylor</td><td>SA</td>
+          <td>31.33</td><td>0.893</td><td class="c3">0.128</td><td>20.0</td><td>218.5</td><td>238.5</td><td>50.0</td><td>3.5</td>
+        </tr>
+        <tr>
+          <td class="method-name">4DGS</td><td>D0</td>
+          <td>27.96</td><td>0.822</td><td>0.208</td><td>5.3</td><td>65.1</td><td>70.4</td><td>107.4</td><td>10.5</td>
+        </tr>
+        <tr>
+          <td class="method-name">Swift4D</td><td>D0</td>
+          <td>29.82</td><td>0.889</td><td>0.132</td><td>10.6</td><td class="c3">39.4</td><td>50.0</td><td>114.7</td><td>11.3</td>
+        </tr>
+        <tr>
+          <td class="method-name">DeGauss</td><td>D0</td>
+          <td>23.14</td><td>0.837</td><td>0.180</td><td>5.3</td><td>178.3</td><td>183.6</td><td>92.7</td><td class="c3">15.7</td>
+        </tr>
+        <tr>
+          <td class="method-name">RT-4DGS</td><td>D0</td>
+          <td>30.15</td><td>0.859</td><td>0.171</td><td>5.3</td><td>272.9</td><td>278.2</td><td>102.5</td><td>9.4</td>
+        </tr>
+        <tr class="group-start">
+          <td class="method-name">STG</td><td>FF</td>
+          <td>23.01</td><td>0.702</td><td>0.297</td><td>0.1</td><td>49.8</td><td>49.9</td><td class="c3">237.7</td><td>15.5</td>
+        </tr>
+        <tr>
+          <td class="method-name">Taylor</td><td>FF</td>
+          <td>27.13</td><td>0.823</td><td>0.201</td><td>0.1</td><td>127.5</td><td>127.6</td><td>69.5</td><td>5.2</td>
+        </tr>
+        <tr>
+          <td class="method-name">4DGS</td><td>FF</td>
+          <td>26.73</td><td>0.796</td><td>0.233</td><td>0.1</td><td>68.8</td><td>68.9</td><td>91.1</td><td>8.4</td>
+        </tr>
+        <tr>
+          <td class="method-name">Swift4D</td><td>FF</td>
+          <td>27.72</td><td>0.851</td><td>0.154</td><td>5.4</td><td>42.1</td><td class="c3">47.5</td><td>94.6</td><td>8.4</td>
+        </tr>
+        <tr>
+          <td class="method-name">DeGauss</td><td>FF</td>
+          <td>20.21</td><td>0.737</td><td>0.271</td><td>0.1</td><td>176.2</td><td>176.3</td><td>95.9</td><td>15.2</td>
+        </tr>
+        <tr class="ours-row">
+          <td class="method-name">Ours</td><td>D0</td>
+          <td class="c1"><strong>32.14</strong></td><td class="c1"><strong>0.909</strong></td><td class="c1"><strong>0.093</strong></td><td>6.2</td><td class="c1"><strong>24.4</strong></td><td class="c2">30.6</td><td class="c2">992.2</td><td class="c2">91.3</td>
+        </tr>
+        <tr>
+          <td class="method-name">Ours</td><td>FF+MVR</td>
+          <td class="c3">31.68</td><td class="c3">0.900</td><td class="c2">0.104</td><td>0.6</td><td class="c2">26.0</td><td class="c1"><strong>26.6</strong></td><td class="c1"><strong>1032.8</strong></td><td class="c1"><strong>105.6</strong></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

@@ -1,16 +1,16 @@
 ---
 layout: project-page
-title: "DSD-GS: Your Paper Title Here"
+title: "DSD-GS: Snapshot Dynamic–Static Decomposition of Gaussian Splatting"
 permalink: /dsd-gs/
 ---
 
 <div class="project-header">
   <div class="container">
     <span class="project-venue">arXiv Preprint</span>
-    <h1 class="project-title">DSD-GS: <span class="hl">D</span>ynamic-<span class="hl">S</span>tatic <span class="hl">D</span>ecomposition of Gaussian Splatting for Efficient and High-Fidelity Dynamic Scene Reconstruction</h1>
+    <h1 class="project-title">DSD-GS: Snapshot <span class="hl">D</span>ynamic–<span class="hl">S</span>tatic <span class="hl">D</span>ecomposition of Gaussian Splatting for Efficient Dynamic Scene Reconstruction and Fast Rendering</h1>
 
     <div class="authors">
-      Youngtae Han, Sung-hwan Han, Youngmin Yi
+      Youngtae Han, Youngmin Yi
     </div>
     <div class="affiliations">
       Department of Artificial Intelligence Engineering, Sogang University
@@ -27,17 +27,13 @@ permalink: /dsd-gs/
 
   <div class="tldr">
     <span class="tldr-label">TL;DR</span>
-    We propose DSD-GS, a COLMAP-free dynamic reconstruction framework that achieves SOTA image quality with 10-minute training time and 700+ FPS rendering via a dynamic-static decomposition strategy.
+    DSD-GS decomposes the scene into static and dynamic Gaussians from a first-frame snapshot, freezes the static ones, and caches their rendering, so training and rendering process only the dynamic Gaussians. Compared with STG, it reconstructs 3–4× faster and renders 4–5× faster on an RTX 5090 (about 8× on a Jetson AGX Orin) with comparable quality.
   </div>
 
-  <div class="figure-row">
-    <figure class="figure">
-      <img src="/assets/images/project_page/dsd-gs/figure_overview_left.png" alt="Results Left">
-    </figure>
-    <figure class="figure">
-      <img src="/assets/images/project_page/dsd-gs/figure_overview_right.png" alt="Results Right">
-    </figure>
-  </div>
+  <figure class="figure">
+    <img src="/assets/images/project_page/dsd-gs/dsd-gs_teaser.png" alt="DSD-GS teaser: static cache with dynamic-only rendering, and PSNR versus total train time on Neural 3D">
+    <figcaption><strong>Left:</strong> DSD-GS caches the rendering of the frozen static Gaussians once per camera and, at each time <em>t</em>, rasterizes only the dynamic Gaussians over the cache. <strong>Right:</strong> PSNR versus total train time, including initialization, on Neural 3D.</figcaption>
+  </figure>
 
   <!-- Abstract -->
   <section>
@@ -52,10 +48,16 @@ permalink: /dsd-gs/
   <section>
     <h2>Method</h2>
     <p>
-      Brief description of the proposed method. Explain the key components and how they work together.
+      Given synchronized videos from a fixed multi-view camera rig, DSD-GS represents the scene with a static Gaussian set and a dynamic Gaussian set whose attributes are functions of time. The key idea is to separate the two sets early, freeze the static Gaussians, and cache their rendering for each camera, so that repeated training and rendering involve only the dynamic set. The pipeline consists of three stages.
     </p>
+    <ul>
+      <li><strong>Stage 1: Snapshot.</strong> Gaussians are initialized from the first frame and labeled static or dynamic by optical flow at their pixels. For feed-forward initialization, Multi-View Ray Relocation corrects inaccurate depths along each pixel ray. All Gaussians are trained on the first frame, and the static set is frozen.</li>
+      <li><strong>Stage 2: Dynamic Expansion.</strong> Keyframe Propagation moves dynamic Gaussians along flow trajectories to later keyframes, Emergent-Content Seeding adds Gaussians where content appears after the first frame, and Bidirectional Label Correction fixes misclassified Gaussians in both directions (D→S and S→D).</li>
+      <li><strong>Stage 3: Dynamic Training.</strong> Only the dynamic Gaussians are trained over all frames. Static-Caching Rasterization composites them over the cached static rendering, and Temporal Culling and Render-Cost Regularization, which penalizes each Gaussian's tile coverage multiplied by its visible duration, reduce the remaining rendering cost.</li>
+    </ul>
     <figure class="figure">
-      <img src="/assets/images/project_page/dsd-gs/dsd-gs_method_overview.png" alt="Method Overview">
+      <img src="/assets/images/project_page/dsd-gs/dsd-gs_method_overview.png" alt="Overview of DSD-GS: Snapshot, Dynamic Expansion, and Dynamic Training stages">
+      <figcaption><strong>Overview of DSD-GS.</strong> Stage 1: initialized Gaussians from the first frame are labeled by optical flow, relocated along their rays, and trained, after which the static Gaussians are frozen. Stage 2: dynamic Gaussians are propagated to keyframes, emergent content is seeded, and labels are corrected. Stage 3: only the dynamic Gaussians are trained over all frames under Render-Cost Regularization and composited over the cached static rendering.</figcaption>
     </figure>
   </section>
 
@@ -63,6 +65,7 @@ permalink: /dsd-gs/
   <section>
     <h2>Results</h2>
     {% include_relative table_n3d.html %}
+    {% include_relative table_technicolor.html %}
   </section>
 
   <!-- BibTeX -->
