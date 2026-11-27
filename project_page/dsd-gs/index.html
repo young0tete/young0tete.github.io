@@ -27,7 +27,7 @@ permalink: /dsd-gs/
 
   <div class="tldr">
     <span class="tldr-label">TL;DR</span>
-    DSD-GS decomposes the scene into static and dynamic Gaussians from a first-frame snapshot, freezes the static ones, and caches their rendering, so training and rendering process only the dynamic Gaussians. Compared with STG, it reconstructs 3–4× faster and renders 4–5× faster on an RTX 5090 (about 8× on a Jetson AGX Orin) with comparable quality.
+    We freeze and cache static Gaussians before dynamic optimization, reduce rendering cost by regularizing tile coverage and visible duration, and correct feed-forward depth instead of removing it, achieving 3–4× faster training and 4–5× faster rendering than STG at comparable quality.
   </div>
 
   <figure class="figure">
