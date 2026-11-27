@@ -8,7 +8,7 @@ order: 0
 <div class="project-card-grid">
   <a href="/dsd-gs/" class="project-card">
     <div class="project-card-title">DSD-GS</div>
-    <div class="project-card-desc">Dynamic-Static Decomposition of Gaussian Splatting for Efficient and High-Fidelity Dynamic Scene Reconstruction</div>
+    <div class="project-card-desc">Snapshot Dynamic–Static Decomposition of Gaussian Splatting for Efficient Dynamic Scene Reconstruction and Fast Rendering</div>
     <div class="project-card-venue">arXiv Preprint</div>
   </a>
 </div>
