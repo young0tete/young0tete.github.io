@@ -1,0 +1,183 @@
+<style>
+  .vc-wrap { margin: 1.2rem 0 0.5rem; }
+  .vc-tabs { display: flex; gap: 0.5rem; justify-content: center; margin-bottom: 0.8rem; }
+  .vc-tab {
+    border: 1.5px solid #d1d5db; background: #fff; color: #333; border-radius: 8px;
+    padding: 0.35rem 1rem; font: 500 0.88rem 'Inter', sans-serif; cursor: pointer; transition: all .15s;
+  }
+  .vc-tab.active { border-color: rgb(114, 224, 211); background: rgb(114, 224, 211); color: #111; }
+  .vc-scenes { display: flex; flex-wrap: wrap; gap: 0.4rem; justify-content: center; margin-bottom: 1rem; }
+  .vc-scene {
+    border: 1px solid #e5e7eb; background: #f9fafb; color: #444; border-radius: 20px;
+    padding: 0.2rem 0.8rem; font: 500 0.8rem 'Inter', sans-serif; cursor: pointer; transition: all .15s;
+  }
+  .vc-scene:hover { border-color: rgb(114, 224, 211); }
+  .vc-scene.active { background: #111; color: #fff; border-color: #111; }
+  .vc-stage {
+    position: relative; width: 100%; border-radius: 10px; overflow: hidden; background: #111;
+    border: 1px solid #e5e7eb; cursor: ew-resize; touch-action: none; user-select: none;
+  }
+  .vc-stage canvas { display: block; width: 100%; height: auto; }
+  .vc-video { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+  .vc-label {
+    position: absolute; top: 12px; padding: 0.2rem 0.65rem; border-radius: 6px;
+    font: 600 0.8rem 'Inter', sans-serif; color: #fff; background: rgba(0,0,0,.55); backdrop-filter: blur(4px);
+    pointer-events: none;
+  }
+  .vc-label.left { left: 12px; } .vc-label.right { right: 12px; }
+  .vc-label.mid { left: 50%; transform: translateX(-50%); transition: opacity .2s; }
+  .vc-label.mid b { color: rgb(114, 224, 211); }
+  .vc-hint {
+    position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%);
+    font: 500 0.75rem 'Inter', sans-serif; color: #fff; background: rgba(0,0,0,.45);
+    padding: 0.15rem 0.6rem; border-radius: 12px; pointer-events: none; transition: opacity .4s;
+  }
+  .vc-loading { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    color: #ccc; font: 500 0.85rem 'Inter', sans-serif; pointer-events: none; }
+  .vc-caption { margin-top: 0.6rem; font-size: 0.83rem; color: #777; text-align: center; }
+</style>
+
+<style>
+  .cu-stage { position: relative; width: 100%; border-radius: 10px; overflow: hidden; background: #111; border: 1px solid #e5e7eb; }
+  .cu-stage video { display: block; width: 100%; height: auto; }
+</style>
+
+<h3 style="font-size:1.1rem;font-weight:600;margin:1.8rem 0 0.2rem;color:#111;">Close-up Comparisons</h3>
+<p style="font-size:0.92rem;color:#555;">Crops of the qualitative comparison in the paper. Top row: ground truth with the crop region, ground-truth crop, and STG. Bottom row: 4DGS, DSD-GS (Ours), and Swift4D.</p>
+
+<div class="vc-wrap" id="cu">
+  <div class="vc-tabs">
+    <button class="vc-tab cu-tab" data-ds="n3d">Neural 3D</button>
+    <button class="vc-tab cu-tab active" data-ds="tech">Technicolor</button>
+  </div>
+  <div class="vc-scenes" id="cu-scenes"></div>
+  <div class="cu-stage"><video id="cu-video" muted loop playsinline autoplay controls preload="auto"></video></div>
+  <p class="vc-caption" id="cu-caption"></p>
+</div>
+
+<script>
+(function () {
+  var B = '/assets/videos/project_page/dsd-gs/crop/';
+  var SC = {
+    n3d: [['01_flame_steak', 'Flame Steak'], ['03_flame_steak', 'Flame Steak (2)'], ['02_sear_steak', 'Sear Steak'],
+          ['04_coffee_martini', 'Coffee Martini'], ['05_cook_spinach', 'Cook Spinach']],
+    tech: [['06_Birthday', 'Birthday'], ['07_Train', 'Train'], ['08_Painter', 'Painter'], ['09_Theater', 'Theater']]
+  };
+  var DSN = { n3d: 'Neural 3D', tech: 'Technicolor' };
+  var v = document.getElementById('cu-video'), box = document.getElementById('cu-scenes'), cap = document.getElementById('cu-caption'), ds = 'n3d';
+  function load(x) {
+    v.src = B + x[0] + '.mp4'; v.load(); var p = v.play(); if (p && p.catch) p.catch(function () {});
+    cap.textContent = x[1] + ' (' + DSN[ds] + ').';
+    [].forEach.call(box.children, function (b) { b.classList.toggle('active', b.dataset.s === x[0]); });
+  }
+  function setDs(d) {
+    ds = d; box.innerHTML = '';
+    [].forEach.call(document.querySelectorAll('.cu-tab'), function (t) { t.classList.toggle('active', t.dataset.ds === d); });
+    SC[d].forEach(function (x) {
+      var b = document.createElement('button'); b.className = 'vc-scene'; b.textContent = x[1]; b.dataset.s = x[0];
+      b.onclick = function () { load(x); }; box.appendChild(b);
+    });
+    load(SC[d][d === 'tech' ? 1 : 0]);
+  }
+  [].forEach.call(document.querySelectorAll('.cu-tab'), function (t) { t.onclick = function () { setDs(t.dataset.ds); }; });
+  setDs('tech');
+})();
+</script>
+
+
+<h3 style="font-size:1.1rem;font-weight:600;margin:2.2rem 0 0.2rem;color:#111;">Video Comparison</h3>
+<p style="font-size:0.92rem;color:#555;">Drag the two sliders to compare the ground truth, DSD-GS, and a baseline on the test camera of every scene.</p>
+
+<div class="vc-wrap" id="vc">
+  <div class="vc-tabs">
+    <button class="vc-tab fc-tab active" data-ds="n3d">Neural 3D</button>
+    <button class="vc-tab fc-tab" data-ds="tech">Technicolor</button>
+  </div>
+  <div class="vc-scenes" id="vc-scenes"></div>
+  <div class="vc-scenes" id="vc-methods" style="margin-top:-0.4rem;"></div>
+  <div class="vc-stage" id="vc-stage">
+    <canvas id="vc-canvas" width="960" height="720"></canvas>
+    <video class="vc-video" id="vc-video" muted loop playsinline autoplay preload="auto"></video>
+    <span class="vc-label left">Ground Truth</span>
+    <span class="vc-label mid" id="vc-mlabel"><b>DSD-GS</b> (Ours)</span>
+    <span class="vc-label right" id="vc-rlabel">STG</span>
+    <span class="vc-hint" id="vc-hint">&#8596; drag the sliders</span>
+    <div class="vc-loading" id="vc-loading">Loading&hellip;</div>
+  </div>
+  <p class="vc-caption" id="vc-caption"></p>
+</div>
+
+<script>
+(function () {
+  var BASE = '/assets/videos/project_page/dsd-gs/compare3/';
+  var SC = {
+    n3d: [['coffee_martini', 'Coffee Martini'], ['cook_spinach', 'Cook Spinach'], ['cut_roasted_beef', 'Cut Roasted Beef'],
+          ['flame_salmon_1', 'Flame Salmon'], ['flame_steak', 'Flame Steak'], ['sear_steak', 'Sear Steak']],
+    tech: [['Birthday', 'Birthday'], ['Fabien', 'Fabien'], ['Painter', 'Painter'], ['Theater', 'Theater'], ['Train', 'Train']]
+  };
+  var MS = ['STG', '4DGS', 'Swift4D', 'DeGauss'];
+  var DSN = { n3d: 'Neural 3D', tech: 'Technicolor' };
+  var stage = document.getElementById('vc-stage'), cv = document.getElementById('vc-canvas'),
+      ctx = cv.getContext('2d'), vid = document.getElementById('vc-video'),
+      sbox = document.getElementById('vc-scenes'), mbox = document.getElementById('vc-methods'),
+      cap = document.getElementById('vc-caption'), rlab = document.getElementById('vc-rlabel'), mlab = document.getElementById('vc-mlabel'),
+      hint = document.getElementById('vc-hint'), loading = document.getElementById('vc-loading');
+  var p1 = 1 / 3, p2 = 2 / 3, drag = 0, ds = 'n3d', scene = SC.n3d[4], method = 'STG';
+
+  function draw() {
+    if (vid.readyState >= 2) {
+      var w = vid.videoWidth / 3, h = vid.videoHeight;
+      if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+      var x1 = Math.round(w * p1), x2 = Math.round(w * p2);
+      if (x1 > 0) ctx.drawImage(vid, 0, 0, x1, h, 0, 0, x1, h);                          // GT
+      if (x2 > x1) ctx.drawImage(vid, w + x1, 0, x2 - x1, h, x1, 0, x2 - x1, h);         // Ours
+      if (w > x2) ctx.drawImage(vid, 2 * w + x2, 0, w - x2, h, x2, 0, w - x2, h);       // baseline
+      [x1, x2].forEach(function (x) {
+        ctx.fillStyle = '#fff'; ctx.fillRect(x - 1, 0, 2, h);
+        var r = Math.max(14, h * 0.028), cy = h / 2;
+        ctx.beginPath(); ctx.arc(x, cy, r, 0, 2 * Math.PI); ctx.fillStyle = 'rgba(255,255,255,0.92)'; ctx.fill();
+        ctx.fillStyle = '#111'; ctx.beginPath();
+        ctx.moveTo(x - r * 0.25, cy - r * 0.4); ctx.lineTo(x - r * 0.65, cy); ctx.lineTo(x - r * 0.25, cy + r * 0.4);
+        ctx.moveTo(x + r * 0.25, cy - r * 0.4); ctx.lineTo(x + r * 0.65, cy); ctx.lineTo(x + r * 0.25, cy + r * 0.4); ctx.fill();
+      });
+      mlab.style.left = (100 * (p1 + p2) / 2) + '%'; mlab.style.opacity = (p2 - p1) > 0.12 ? 1 : 0;
+    }
+    requestAnimationFrame(draw);
+  }
+  function at(e) { var b = stage.getBoundingClientRect(); return Math.min(1, Math.max(0, (e.clientX - b.left) / b.width)); }
+  stage.addEventListener('pointerdown', function (e) {
+    var x = at(e); drag = Math.abs(x - p1) <= Math.abs(x - p2) ? 1 : 2; stage.setPointerCapture(e.pointerId); move(x); hint.style.opacity = 0;
+  });
+  function move(x) { if (drag === 1) p1 = Math.min(x, p2); else if (drag === 2) p2 = Math.max(x, p1); }
+  stage.addEventListener('pointermove', function (e) { if (drag) move(at(e)); });
+  stage.addEventListener('pointerup', function () { drag = 0; });
+
+  function load() {
+    loading.style.display = 'flex';
+    var t = vid.currentTime || 0, keep = vid.dataset.scene === scene[0];
+    vid.src = BASE + method + '/' + scene[0] + '.mp4'; vid.dataset.scene = scene[0]; vid.load();
+    if (keep) vid.addEventListener('loadedmetadata', function f() { vid.currentTime = t; vid.removeEventListener('loadedmetadata', f); });
+    var p = vid.play(); if (p && p.catch) p.catch(function () {});
+    rlab.textContent = method;
+    cap.textContent = scene[1] + ' (' + DSN[ds] + '). Left: ground truth. Middle: DSD-GS (Ours). Right: ' + method + '. All frames of the test camera.';
+    [].forEach.call(sbox.children, function (b) { b.classList.toggle('active', b.dataset.s === scene[0]); });
+    [].forEach.call(mbox.children, function (b) { b.classList.toggle('active', b.dataset.m === method); });
+  }
+  vid.addEventListener('canplay', function () { loading.style.display = 'none'; });
+  MS.forEach(function (m) {
+    var b = document.createElement('button'); b.className = 'vc-scene'; b.textContent = 'vs. ' + m; b.dataset.m = m;
+    b.onclick = function () { method = m; load(); }; mbox.appendChild(b);
+  });
+  function setDs(d) {
+    ds = d; sbox.innerHTML = '';
+    [].forEach.call(document.querySelectorAll('.fc-tab'), function (t) { t.classList.toggle('active', t.dataset.ds === d); });
+    SC[d].forEach(function (x) {
+      var b = document.createElement('button'); b.className = 'vc-scene'; b.textContent = x[1]; b.dataset.s = x[0];
+      b.onclick = function () { scene = x; load(); }; sbox.appendChild(b);
+    });
+    scene = SC[d][4]; load();
+  }
+  [].forEach.call(document.querySelectorAll('.fc-tab'), function (t) { t.onclick = function () { setDs(t.dataset.ds); }; });
+  setDs('n3d'); requestAnimationFrame(draw);
+})();
+</script>
