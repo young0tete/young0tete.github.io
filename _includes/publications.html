@@ -1,0 +1,206 @@
+<style>
+  .pub-filters { display: flex; flex-wrap: wrap; gap: .5rem; margin: .25rem 0 1.25rem; }
+  .pub-filter {
+    border: 1px solid var(--btn-border-color); background: var(--button-bg); color: var(--text-muted-color);
+    border-radius: 999px; padding: .25rem .9rem; font-size: .85rem; font-weight: 500; cursor: pointer;
+    transition: all .15s;
+  }
+  .pub-filter span { margin-left: .3rem; opacity: .7; font-size: .8em; }
+  .pub-filter:hover { border-color: rgb(114, 224, 211); color: var(--heading-color); }
+  .pub-filter.active { background: rgb(114, 224, 211); border-color: rgb(114, 224, 211); color: #111; }
+
+  .pub-list { display: flex; flex-direction: column; gap: 1rem; }
+  .pub-card {
+    display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 1.25rem; align-items: start;
+    padding: 1rem; border: 1px solid var(--btn-border-color); border-radius: 14px; background: var(--card-bg);
+  }
+  .pub-card[hidden] { display: none; }
+  .pub-thumb {
+    position: relative; display: block; width: 100%; padding: 0; border: 1px solid var(--btn-border-color);
+    border-radius: 10px; overflow: hidden; background: #fff; cursor: zoom-in; aspect-ratio: 3 / 2;
+  }
+  .pub-thumb img { width: 100%; height: 100%; object-fit: contain; display: block; transition: transform .25s; }
+  .pub-thumb:hover img { transform: scale(1.04); }
+  .pub-thumb-hint {
+    position: absolute; right: 6px; bottom: 6px; padding: .1rem .45rem; border-radius: 6px;
+    background: rgba(0,0,0,.6); color: #fff; font-size: .7rem; font-weight: 500;
+    opacity: 0; transition: opacity .2s;
+  }
+  .pub-thumb:hover .pub-thumb-hint, .pub-thumb:focus-visible .pub-thumb-hint { opacity: 1; }
+  .pub-meta { font-size: .8rem; color: var(--text-muted-color); margin-bottom: .25rem; }
+  .pub-meta .pub-id { font-weight: 600; margin-right: .4rem; }
+  .pub-meta .pub-venue-strong { font-weight: 700; color: var(--heading-color); }
+  .pub-title { font-size: 1rem; font-weight: 600; line-height: 1.4; color: var(--heading-color); margin: 0 0 .35rem; }
+  .pub-authors { font-size: .88rem; color: var(--text-muted-color); margin-bottom: .6rem; }
+  .pub-authors strong { color: var(--text-color); }
+  .pub-links { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .pub-links a {
+    display: inline-flex; align-items: center; gap: .35rem; padding: .2rem .7rem; font-size: .8rem; font-weight: 500;
+    border: 1px solid var(--btn-border-color); border-radius: 8px; color: var(--text-color); text-decoration: none;
+    transition: all .15s;
+  }
+  .pub-links a:hover { border-color: rgb(114, 224, 211); color: var(--link-color); }
+
+  @media (max-width: 640px) {
+    .pub-card { grid-template-columns: minmax(0, 1fr); }
+  }
+
+  /* Preview dialog */
+  .pub-preview {
+    width: min(1100px, 94vw); max-height: 92vh; padding: 0; border: none; border-radius: 14px;
+    background: var(--card-bg); color: var(--text-color); box-shadow: 0 20px 60px rgba(0,0,0,.35);
+  }
+  .pub-preview::backdrop { background: rgba(0,0,0,.6); }
+  .pub-preview-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .8rem 1rem .6rem; }
+  .pub-preview-title { font-size: .95rem; font-weight: 600; color: var(--heading-color); margin: 0; }
+  .pub-preview-close {
+    border: none; background: none; color: var(--text-muted-color); font-size: 1.4rem; line-height: 1; cursor: pointer; padding: .2rem .4rem;
+  }
+  .pub-preview-close:hover { color: var(--heading-color); }
+  .pub-preview-tabs { display: flex; flex-wrap: wrap; gap: .4rem; padding: 0 1rem .6rem; }
+  .pub-preview-body { padding: 0 1rem; background: transparent; }
+  .pub-preview-body img, .pub-preview-body video {
+    display: block; width: 100%; max-height: 70vh; object-fit: contain; background: #fff; border-radius: 8px;
+  }
+  .pub-preview-caption { padding: .6rem 1rem 1rem; font-size: .83rem; color: var(--text-muted-color); margin: 0; }
+</style>
+
+<div class="pub-filters" role="group" aria-label="Filter publications">
+  <button class="pub-filter active" data-filter="all">All<span></span></button>
+  <button class="pub-filter" data-filter="conference">Conference<span></span></button>
+  <button class="pub-filter" data-filter="preprint">Preprint<span></span></button>
+</div>
+
+<div class="pub-list">
+
+  <article class="pub-card" data-category="preprint">
+    <button class="pub-thumb" type="button" data-preview="dsd-gs" aria-label="Preview DSD-GS figures and video">
+      <img src="/assets/images/main_page/pubs/dsd-gs_thumb.webp" alt="DSD-GS: static cache rendered once, dynamic Gaussians rendered per frame" loading="lazy">
+      <span class="pub-thumb-hint">Preview</span>
+    </button>
+    <div class="pub-body">
+      <div class="pub-meta"><span class="pub-id">[P1]</span>arXiv Preprint · 2026</div>
+      <h3 class="pub-title">DSD-GS: Snapshot Dynamic–Static Decomposition of Gaussian Splatting for Efficient Dynamic Scene Reconstruction and Fast Rendering</h3>
+      <div class="pub-authors"><strong>Youngtae Han</strong>, Youngmin Yi</div>
+      <div class="pub-links">
+        <a href="https://arxiv.org/abs/2605.30863" target="_blank"><i class="fas fa-file-pdf"></i> Paper</a>
+        <a href="/dsd-gs/"><i class="fas fa-globe"></i> Project</a>
+        <a href="https://github.com/young0tete/dsd-gs" target="_blank"><i class="fab fa-github"></i> Code</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="pub-card" data-category="conference">
+    <button class="pub-thumb" type="button" data-preview="adavla" aria-label="Preview AdaVLA figures">
+      <img src="/assets/images/main_page/pubs/adavla_thumb.webp" alt="AdaVLA concept: adaptive inference via trajectory curvature" loading="lazy">
+      <span class="pub-thumb-hint">Preview</span>
+    </button>
+    <div class="pub-body">
+      <div class="pub-meta"><span class="pub-id">[C1]</span><span class="pub-venue-strong">IROS 2026</span></div>
+      <h3 class="pub-title">AdaVLA: Adaptive Step Flow Matching for Training-free Acceleration of Vision-Language-Action Models</h3>
+      <div class="pub-authors">Sunghwan Han, <strong>Youngtae Han</strong>, Youngmin Yi</div>
+      <div class="pub-links">
+        <a href="https://arxiv.org/abs/2608.29208" target="_blank"><i class="fas fa-file-pdf"></i> Paper</a>
+      </div>
+    </div>
+  </article>
+
+</div>
+
+<dialog class="pub-preview" id="pub-preview" aria-labelledby="pub-preview-title">
+  <div class="pub-preview-head">
+    <p class="pub-preview-title" id="pub-preview-title"></p>
+    <button class="pub-preview-close" type="button" aria-label="Close preview">&times;</button>
+  </div>
+  <div class="pub-preview-tabs" id="pub-preview-tabs"></div>
+  <div class="pub-preview-body" id="pub-preview-body"></div>
+  <p class="pub-preview-caption" id="pub-preview-caption"></p>
+</dialog>
+
+<script>
+(function () {
+  var PREVIEWS = {
+    'dsd-gs': {
+      title: 'DSD-GS',
+      items: [
+        { label: 'Close-up video', type: 'video', src: '/assets/videos/project_page/dsd-gs/crop/01_flame_steak.mp4',
+          caption: 'Close-up comparison on Flame Steak (Neural 3D). Top: ground truth with the crop region, ground-truth crop, and STG. Bottom: 4DGS, DSD-GS (Ours), and Swift4D.' },
+        { label: 'Teaser', type: 'image', src: '/assets/images/project_page/dsd-gs/dsd-gs_teaser.png',
+          caption: 'Left: the static rendering is cached once per camera and only the dynamic Gaussians are rasterized at each time t. Right: PSNR versus total train time on Neural 3D.' }
+      ]
+    },
+    'adavla': {
+      title: 'AdaVLA',
+      items: [
+        { label: 'Concept', type: 'image', src: '/assets/images/main_page/pubs/adavla_concept.webp',
+          caption: 'Concept of AdaVLA.' },
+        { label: 'Method overview', type: 'image', src: '/assets/images/main_page/pubs/adavla_overview.webp',
+          caption: 'Overall architecture of AdaVLA.' }
+      ]
+    }
+  };
+
+  // Filters
+  var cards = document.querySelectorAll('.pub-card[data-category]');
+  var filters = document.querySelectorAll('.pub-filter');
+  filters.forEach(function (f) {
+    var key = f.dataset.filter;
+    var n = key === 'all' ? cards.length : document.querySelectorAll('.pub-card[data-category="' + key + '"]').length;
+    f.querySelector('span').textContent = n;
+    f.addEventListener('click', function () {
+      filters.forEach(function (x) { x.classList.toggle('active', x === f); });
+      cards.forEach(function (c) { c.hidden = key !== 'all' && c.dataset.category !== key; });
+    });
+  });
+
+  // Preview dialog
+  var dlg = document.getElementById('pub-preview'),
+      tEl = document.getElementById('pub-preview-title'),
+      tabs = document.getElementById('pub-preview-tabs'),
+      body = document.getElementById('pub-preview-body'),
+      cap = document.getElementById('pub-preview-caption');
+
+  function show(item) {
+    body.innerHTML = '';
+    var el;
+    if (item.type === 'video') {
+      el = document.createElement('video');
+      el.src = item.src; el.muted = true; el.loop = true; el.autoplay = true; el.controls = true;
+      el.setAttribute('playsinline', '');
+    } else {
+      el = document.createElement('img');
+      el.src = item.src; el.alt = item.label;
+    }
+    body.appendChild(el);
+    cap.textContent = item.caption;
+    [].forEach.call(tabs.children, function (b) { b.classList.toggle('active', b.dataset.src === item.src); });
+  }
+  function open(key) {
+    var p = PREVIEWS[key]; if (!p) return;
+    tEl.textContent = p.title;
+    tabs.innerHTML = '';
+    if (p.items.length > 1) {
+      p.items.forEach(function (it) {
+        var b = document.createElement('button');
+        b.className = 'pub-filter'; b.type = 'button'; b.textContent = it.label; b.dataset.src = it.src;
+        b.onclick = function () { show(it); };
+        tabs.appendChild(b);
+      });
+    }
+    show(p.items[0]);
+    dlg.showModal();
+  }
+  function close() { body.innerHTML = ''; dlg.close(); }
+
+  document.querySelectorAll('[data-preview]').forEach(function (b) {
+    b.addEventListener('click', function () { open(b.dataset.preview); });
+  });
+  dlg.querySelector('.pub-preview-close').addEventListener('click', close);
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) close(); });
+  dlg.addEventListener('close', function () { body.innerHTML = ''; });
+
+  // #preview-<key> opens a preview directly
+  var m = location.hash.match(/^#preview-(.+)$/);
+  if (m) open(m[1]);
+})();
+</script>
