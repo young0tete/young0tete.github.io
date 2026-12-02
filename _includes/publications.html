@@ -140,7 +140,7 @@
     }
   };
 
-  // Filters
+  /* Filters */
   var cards = document.querySelectorAll('.pub-card[data-category]');
   var filters = document.querySelectorAll('.pub-filter');
   filters.forEach(function (f) {
@@ -153,7 +153,7 @@
     });
   });
 
-  // Preview dialog
+  /* Preview dialog */
   var dlg = document.getElementById('pub-preview'),
       tEl = document.getElementById('pub-preview-title'),
       tabs = document.getElementById('pub-preview-tabs'),
@@ -199,7 +199,7 @@
   dlg.addEventListener('click', function (e) { if (e.target === dlg) close(); });
   dlg.addEventListener('close', function () { body.innerHTML = ''; });
 
-  // #preview-<key> opens a preview directly
+  /* #preview-<key> opens a preview directly */
   var m = location.hash.match(/^#preview-(.+)$/);
   if (m) open(m[1]);
 })();
