@@ -179,6 +179,21 @@
   .sidebar-sub2-link .sidebar-sub-count { margin-left: 8px; }
 </style>
 
+<style>
+  /* NOTES-LIST: category cards match home cards */
+  #main-wrapper .card.categories { border: 1px solid var(--btn-border-color) !important; border-radius: 14px !important; background: var(--card-bg) !important; overflow: hidden; margin-bottom: 1rem !important; box-shadow: none !important; }
+  #main-wrapper .card.categories .card-header { background: transparent !important; border-bottom: 1px solid var(--btn-border-color) !important; padding: .85rem 1.1rem !important; }
+  #main-wrapper .card.categories .card-header > span > a { font-weight: 600; color: var(--heading-color) !important; }
+  #main-wrapper .card.categories .card-header .fa-folder, #main-wrapper .card.categories .card-header .fa-folder-open { color: var(--accent); }
+  #main-wrapper .card.categories .list-group-item { background: transparent !important; border: 0 !important; padding: .55rem 1.1rem .55rem 2.6rem !important; }
+  #main-wrapper .card.categories .list-group-item + .list-group-item { border-top: 1px dashed var(--btn-border-color) !important; }
+  #main-wrapper .card.categories .list-group-item a { color: var(--link-color) !important; }
+  #main-wrapper .card.categories .list-group-item .far { color: var(--text-muted-color); }
+  #main-wrapper .card.categories .text-muted { font-size: .8rem; }
+  #gallery-cal-section, #notes-cal-section { background: var(--card-bg) !important; border: 1px solid var(--btn-border-color); box-shadow: none !important; }
+  /* NOTES-LIST-END */
+</style>
+
 {% if page.layout == 'page' %}
 <style>
   #panel-wrapper { display: none !important; }
