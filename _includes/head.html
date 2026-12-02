@@ -99,6 +99,10 @@
 
   <!-- Scripts -->
 
+  <!-- Default to light mode unless the visitor has chosen a mode with the toggle -->
+  <script>
+    try { if (!localStorage.getItem('theme')) localStorage.setItem('theme', 'light'); } catch (_) {}
+  </script>
   <script src="{{ '/assets/js/dist/theme.min.js' | relative_url }}"></script>
 
   {% include js-selector.html lang=lang %}

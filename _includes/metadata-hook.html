@@ -1,36 +1,85 @@
 <link rel="stylesheet" href="{{ '/assets/css/custom.css' | relative_url }}">
 
 <style>
-  /* Dark: explicitly set or system default before JS runs */
-  html[data-bs-theme=dark] {
-    --link-color: rgb(114, 224, 211) !important;
-    --toc-highlight: rgb(114, 224, 211) !important;
-    --checkbox-checked-color: rgb(114, 224, 211) !important;
-    --btn-share-hover-color: rgb(114, 224, 211) !important;
-  }
-  @media (prefers-color-scheme: dark) {
-    html:not([data-bs-theme]) {
-      --link-color: rgb(114, 224, 211) !important;
-      --toc-highlight: rgb(114, 224, 211) !important;
-      --checkbox-checked-color: rgb(114, 224, 211) !important;
-      --btn-share-hover-color: rgb(114, 224, 211) !important;
-    }
-  }
-  /* Light: explicitly set or system default before JS runs */
+  /* ACCENT-START */
+  :root { --accent: #46ad9f; --accent-ink: #fff; }
   html[data-bs-theme=light] {
-    --link-color: rgb(27, 207, 185) !important;
-    --toc-highlight: rgb(27, 207, 185) !important;
-    --checkbox-checked-color: rgb(27, 207, 185) !important;
-    --btn-share-hover-color: rgb(27, 207, 185) !important;
+    --link-color: #21796f !important;
+    --toc-highlight: #21796f !important;
+    --checkbox-checked-color: #21796f !important;
+    --btn-share-hover-color: #21796f !important;
+  }
+  html[data-bs-theme=dark] {
+    --accent: #6fd3c6; --accent-ink: #111;
+    --link-color: #6fd3c6 !important;
+    --toc-highlight: #6fd3c6 !important;
+    --checkbox-checked-color: #6fd3c6 !important;
+    --btn-share-hover-color: #6fd3c6 !important;
   }
   @media (prefers-color-scheme: light) {
     html:not([data-bs-theme]) {
-      --link-color: rgb(8, 140, 125) !important;
-      --toc-highlight: rgb(8, 140, 125) !important;
-      --checkbox-checked-color: rgb(8, 140, 125) !important;
-      --btn-share-hover-color: rgb(8, 140, 125) !important;
+    --link-color: #21796f !important;
+    --toc-highlight: #21796f !important;
+    --checkbox-checked-color: #21796f !important;
+    --btn-share-hover-color: #21796f !important;
     }
   }
+  @media (prefers-color-scheme: dark) {
+    html:not([data-bs-theme]) {
+    --accent: #6fd3c6; --accent-ink: #111;
+    --link-color: #6fd3c6 !important;
+    --toc-highlight: #6fd3c6 !important;
+    --checkbox-checked-color: #6fd3c6 !important;
+    --btn-share-hover-color: #6fd3c6 !important;
+    }
+  }
+  /* ACCENT-END */
+
+  /* THEME-START */
+  html[data-bs-theme=light] {
+    --main-bg: #ecf5f2 !important;
+    --sidebar-bg: #dcebe6 !important;
+    --sidebar-border-color: #cfe2dc !important;
+    --sidebar-hover-bg: color-mix(in srgb, var(--accent) 16%, transparent) !important;
+    --topbar-bg: rgb(236 245 242 / 80%) !important;
+    --card-bg: #fbfefd !important;
+    --button-bg: #fbfefd !important;
+    --menu-bg: #fbfefd !important;
+    --sidebar-btn-bg: #fbfefd !important;
+    --search-tag-bg: #e1efea !important;
+    --heading-color: #1b2a2d !important;
+    --text-color: #333f41 !important;
+  }
+  html[data-bs-theme=light] body {
+    /* TEX */background-image: url('/assets/images/hanji_1.png');/* /TEX */
+  }
+  @media (prefers-color-scheme: light) {
+    html:not([data-bs-theme]) {
+    --main-bg: #ecf5f2 !important;
+    --sidebar-bg: #dcebe6 !important;
+    --sidebar-border-color: #cfe2dc !important;
+    --sidebar-hover-bg: color-mix(in srgb, var(--accent) 16%, transparent) !important;
+    --topbar-bg: rgb(236 245 242 / 80%) !important;
+    --card-bg: #fbfefd !important;
+    --button-bg: #fbfefd !important;
+    --menu-bg: #fbfefd !important;
+    --sidebar-btn-bg: #fbfefd !important;
+    --search-tag-bg: #e1efea !important;
+    --heading-color: #1b2a2d !important;
+    --text-color: #333f41 !important;
+    }
+    html:not([data-bs-theme]) body {
+    /* TEX */background-image: url('/assets/images/hanji_1.png');/* /TEX */
+    }
+  }
+  /* THEME-END */
+
+  /* TOPBAR-BLEND: let the page texture show through the top bar and search box */
+  @media (min-width: 992px) { html[data-bs-theme=light] #topbar-wrapper { background-color: transparent !important; } }
+  html[data-bs-theme=light] search { background: transparent !important; border-color: rgb(27 42 45 / 12%) !important; }
+
+  /* ACTIVE-TAB: selected sidebar tab a bit stronger than hover */
+  html[data-bs-theme=light] #sidebar .nav .nav-item.active .nav-link { background-color: color-mix(in srgb, var(--accent) 32%, transparent) !important; }
 
   #sidebar .profile-wrapper {
     display: flex;
@@ -181,10 +230,9 @@
     border-bottom: 1px solid var(--main-border-color);
   }
   .cv-section-title {
-    font-size: 1rem;
+    font-size: 1.3rem;
     font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
+    letter-spacing: -0.01em;
     color: var(--heading-color);
     margin-bottom: 0.8rem;
     padding-bottom: 0.4rem;
@@ -234,7 +282,7 @@
   .interest-icon {
     width: 110px; height: 110px;
     border-radius: 50%;
-    background: rgb(114, 224, 211);
+    background: var(--accent);
     margin: 0 auto 1rem;
     display: flex; align-items: center; justify-content: center;
     overflow: hidden; position: relative;
@@ -252,9 +300,9 @@
 
 
   /* Tech Skills */
-  .tech-grid { display: flex; flex-direction: column; margin-top: 0.5rem; width: 65%; }
+  .tech-grid { display: flex; flex-direction: column; margin-top: 0.5rem; width: 80%; }
   .tech-row {
-    display: grid; grid-template-columns: 120px 1fr 1fr;
+    display: grid; grid-template-columns: 120px 1.5fr 1fr;
     align-items: center; padding: 0.35rem 0;
     border-bottom: 1px solid var(--tb-border-color);
   }
@@ -274,6 +322,7 @@
   .tk.slack { background: #4A154B; } .tk.notion { background: #333; }
   .tk.jira { background: #0052CC; } .tk.figma { background: #F24E1E; }
   .tk.onnx { background: #555; }
+  .tk.lerobot { background: #FFD21E; color: #222; } .tk.kubric { background: #4285F4; }
 
   /* Shared */
   .home-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.25rem; }
