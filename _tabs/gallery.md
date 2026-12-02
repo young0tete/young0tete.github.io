@@ -796,6 +796,6 @@ window.galleryData = galleryData;
 {% else %}
 <div class="gallery-empty">
   <i class="fas fa-images"></i>
-  <p>사진이 아직 없어요. <code>_data/gallery.yml</code>에 항목을 추가해보세요.</p>
+  <p>Photos coming soon.</p>
 </div>
 {% endif %}

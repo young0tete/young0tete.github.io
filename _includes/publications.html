@@ -33,6 +33,15 @@
   .pub-title { font-size: 1rem; font-weight: 600; line-height: 1.4; color: var(--heading-color); margin: 0 0 .35rem; }
   .pub-authors { font-size: .88rem; color: var(--text-muted-color); margin-bottom: .6rem; }
   .pub-authors strong { color: var(--text-color); }
+  .pub-tags { display: flex; flex-wrap: wrap; gap: .35rem; margin: -.2rem 0 .65rem; }
+  .pub-tags span {
+    font-size: .74rem; font-weight: 500; padding: .08rem .5rem; border-radius: 999px;
+    color: var(--link-color); background: color-mix(in srgb, var(--accent) 12%, transparent);
+  }
+  /* Topic tag in the card's top-right corner (inline on narrow screens) */
+  .pub-card { position: relative; }
+  .pub-card .pub-tags { position: absolute; top: .9rem; right: 1rem; margin: 0; }
+  @media (max-width: 640px) { .pub-card .pub-tags { position: static; margin: -.2rem 0 .6rem; } }
   .pub-links { display: flex; flex-wrap: wrap; gap: .4rem; }
   .pub-links a {
     display: inline-flex; align-items: center; gap: .35rem; padding: .2rem .7rem; font-size: .8rem; font-weight: 500;
@@ -82,6 +91,7 @@
       <div class="pub-meta"><span class="pub-id">[P1]</span>arXiv Preprint · 2026</div>
       <h3 class="pub-title">DSD-GS: Snapshot Dynamic–Static Decomposition of Gaussian Splatting for Efficient Dynamic Scene Reconstruction and Fast Rendering</h3>
       <div class="pub-authors"><strong>Youngtae Han</strong>, Youngmin Yi</div>
+      <div class="pub-tags"><span>#4DGS</span></div>
       <div class="pub-links">
         <a href="https://arxiv.org/abs/2605.30863" target="_blank"><i class="fas fa-file-pdf"></i> Paper</a>
         <a href="/dsd-gs/"><i class="fas fa-globe"></i> Project</a>
@@ -99,6 +109,7 @@
       <div class="pub-meta"><span class="pub-id">[C1]</span><span class="pub-venue-strong">IROS 2026</span></div>
       <h3 class="pub-title">AdaVLA: Adaptive Step Flow Matching for Training-free Acceleration of Vision-Language-Action Models</h3>
       <div class="pub-authors">Sunghwan Han, <strong>Youngtae Han</strong>, Youngmin Yi</div>
+      <div class="pub-tags"><span>#VLA</span></div>
       <div class="pub-links">
         <a href="https://arxiv.org/abs/2608.29208" target="_blank"><i class="fas fa-file-pdf"></i> Paper</a>
       </div>

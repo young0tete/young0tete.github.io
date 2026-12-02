@@ -1,3 +1,4 @@
+<!-- FONT-LINK --><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"><!-- /FONT-LINK -->
 <link rel="stylesheet" href="{{ '/assets/css/custom.css' | relative_url }}">
 
 <style>
@@ -73,6 +74,10 @@
     }
   }
   /* THEME-END */
+
+  /* FONT-START */
+  body, h1, h2, h3, h4, h5, h6, .post-title, #sidebar .site-title, .cv-section-title, .pub-title, button, input { font-family: "Pretendard Variable", Pretendard, system-ui, sans-serif !important; }
+  /* FONT-END */
 
   /* TOPBAR-BLEND: let the page texture show through the top bar and search box */
   @media (min-width: 992px) { html[data-bs-theme=light] #topbar-wrapper { background-color: transparent !important; } }
@@ -298,6 +303,24 @@
   .interest-title { font-size: 1rem; font-weight: 700; color: var(--heading-color); margin-bottom: 0.5rem; }
   .interest-desc { font-size: 0.85rem; color: var(--text-muted-color); line-height: 1.5; }
 
+
+  /* INTEREST-START C */
+  .interest-grid { display: flex !important; flex-direction: column; gap: 0 !important; border: 1px solid var(--btn-border-color); border-radius: 12px; background: var(--card-bg); overflow: hidden; }
+  .interest-card { display: grid !important; grid-template-columns: 44px 12rem minmax(0,1fr); align-items: center; gap: 1rem; text-align: left !important; padding: .7rem 1.1rem !important; border: none !important; border-radius: 0 !important; border-bottom: 1px solid var(--btn-border-color) !important; background: transparent !important; box-shadow: none !important; }
+  .interest-card:last-child { border-bottom: none !important; }
+  .interest-icon { width: 44px !important; height: 44px !important; margin: 0 !important; }
+  .interest-title { margin: 0 !important; font-size: .95rem !important; }
+  .interest-desc { font-size: .85rem !important; }
+  .interest-desc br { content: ""; }
+  .interest-desc br::after { content: " "; }
+  /* INTEREST-END */
+  /* Intro and News */
+  .home-intro { max-width: 46rem; margin: .9rem 0 1rem; font-size: .97rem; line-height: 1.7; color: var(--text-color); }
+  .news-list { list-style: none; padding: 0; margin: .25rem 0 0; }
+  .news-list li { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: .75rem; padding: .45rem 0; border-bottom: 1px dashed var(--tb-border-color); font-size: .93rem; }
+  .news-list li:last-child { border-bottom: none; }
+  .news-list a { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  .news-date { font-weight: 600; color: var(--link-color); font-variant-numeric: tabular-nums; }
 
   /* Tech Skills */
   .tech-grid { display: flex; flex-direction: column; margin-top: 0.5rem; width: 80%; }

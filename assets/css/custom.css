@@ -132,7 +132,14 @@
 
 /* Chirpy v7.6.0 hides #mode-toggle>i by default; force it visible */
 #sidebar .sidebar-bottom #mode-toggle > i {
-  display: block !important;
+  display: inline-block !important;
+  margin: 0 !important;
+}
+#sidebar .sidebar-bottom #mode-toggle {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  padding: 0 !important;
 }
 
 /* Reduce left indent for blog sub-items (Chirpy stacks 1.5rem per nesting level) */
