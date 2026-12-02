@@ -22,7 +22,7 @@
       <li class="nav-item{% if page.layout == 'home' %}{{ " active" }}{% endif %}">
         <a href="{{ '/' | relative_url }}" class="nav-link">
           <i class="fa-fw fas fa-home"></i>
-          <span>{{ site.data.locales[include.lang].tabs.home | upcase }}</span>
+          <span>{{ site.data.locales[include.lang].tabs.home }}</span>
         </a>
       </li>
 
@@ -41,7 +41,7 @@
             <li class="nav-item{% if page.url == tab.url or proj_active %} active{% endif %}">
               <a href="{{ tab.url | relative_url }}" class="nav-link">
                 <i class="fa-fw fas fa-rocket"></i>
-                <span>{{ tab.title | upcase }}</span>
+                <span>{{ tab.title }}</span>
               </a>
             </li>
 
@@ -54,7 +54,7 @@
             <li class="nav-item{% if blog_active %} active{% endif %}">
               <a href="{{ tab.url | relative_url }}" class="nav-link">
                 <i class="fa-fw fas fa-pen"></i>
-                <span>NOTES</span>
+                <span>Notes</span>
               </a>
               </li>
 
@@ -64,7 +64,7 @@
               <a href="{{ tab.url | relative_url }}" class="nav-link sidebar-plain-link">
                 <i class="fa-fw {{ tab.icon }}"></i>
                 {% capture tab_name %}{{ tab.url | split: '/' }}{% endcapture %}
-                <span>{{ site.data.locales[include.lang].tabs.[tab_name] | default: tab.title | upcase }}</span>
+                <span>{{ site.data.locales[include.lang].tabs.[tab_name] | default: tab.title }}</span>
               </a>
             </li>
           {% endif %}
