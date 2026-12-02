@@ -4,15 +4,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{{ page.title }}</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Source+Code+Pro&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: 'Inter', sans-serif;
-      background: #fff;
+      font-family: 'Pretendard Variable', Pretendard, -apple-system, 'Segoe UI', sans-serif;
+      background: #ecf5f2 url('/assets/images/hanji_1.png');
       color: #1a1a1a;
       line-height: 1.7;
     }
@@ -23,18 +24,18 @@
       padding: 0 1.5rem;
     }
 
-    .hl { color: rgb(114, 224, 211); }
+    .hl { color: #46ad9f; }
 
     /* Header */
     .project-header {
       text-align: center;
       padding: 3.5rem 1.5rem 2rem;
-      border-bottom: 1px solid #f0f0f0;
+      border-bottom: 1px solid rgb(27 42 45 / 10%);
     }
     .project-venue {
       display: inline-block;
-      background: rgb(114, 224, 211);
-      color: #111;
+      background: #46ad9f;
+      color: #fff;
       font-size: 0.8rem;
       font-weight: 600;
       letter-spacing: 0.04em;
@@ -74,7 +75,8 @@
       align-items: center;
       gap: 0.4rem;
       padding: 0.45rem 1.1rem;
-      border: 1.5px solid #d1d5db;
+      border: 1.5px solid rgb(27 42 45 / 16%);
+      background: #fbfefd;
       border-radius: 8px;
       font-size: 0.88rem;
       font-weight: 500;
@@ -83,9 +85,9 @@
       transition: all 0.15s;
     }
     .project-links a:hover {
-      border-color: rgb(114, 224, 211);
-      color: rgb(114, 224, 211);
-      background: #f5f3ff;
+      border-color: #46ad9f;
+      color: #21796f;
+      background: color-mix(in srgb, #46ad9f 12%, #fbfefd);
     }
 
     /* Teaser */
@@ -107,7 +109,7 @@
     /* Sections */
     section {
       padding: 2.5rem 0;
-      border-top: 1px solid #f0f0f0;
+      border-top: 1px solid rgb(27 42 45 / 10%);
     }
     h2 {
       font-size: 1.4rem;
@@ -121,7 +123,7 @@
     .tldr {
       margin: 1.8rem 0 1rem;
       padding: 0.9rem 1.2rem;
-      background: #f0f4ff;
+      background: color-mix(in srgb, #46ad9f 12%, #fbfefd);
       border-radius: 8px;
       font-size: 0.95rem;
       color: #333;
@@ -129,14 +131,14 @@
     }
     .tldr-label {
       font-weight: 700;
-      color: rgb(80, 200, 185);
+      color: #21796f;
       margin-right: 0.5rem;
     }
 
     /* Abstract */
     .abstract-text {
-      background: #f9fafb;
-      border-left: 3px solid rgb(114, 224, 211);
+      background: #fbfefd;
+      border-left: 3px solid #46ad9f;
       padding: 1.2rem 1.5rem;
       border-radius: 0 8px 8px 0;
       font-size: 0.97rem;
@@ -230,11 +232,11 @@
     .project-footer {
       text-align: center;
       padding: 2rem 1.5rem;
-      border-top: 1px solid #f0f0f0;
+      border-top: 1px solid rgb(27 42 45 / 10%);
       font-size: 0.82rem;
-      color: #aaa;
+      color: #7a8a88;
     }
-    .project-footer a { color: rgb(114, 224, 211); text-decoration: none; }
+    .project-footer a { color: #21796f; text-decoration: none; }
 
     @media (max-width: 640px) {
       .project-title { font-size: 1.6rem; }
