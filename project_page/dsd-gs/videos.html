@@ -59,10 +59,8 @@
 /* Video prefetcher: download likely-next videos in the background and play them from memory */
 window.VPRE = (function () {
   var done = {}, busy = {}, queue = [], running = 0, MAX = 2;
-  var c = navigator.connection || {};
-  var off = c.saveData || /(^|-)2g|3g/.test(c.effectiveType || '');
   function pump() {
-    while (!off && running < MAX && queue.length) {
+    while (running < MAX && queue.length) {
       var u = queue.shift();
       if (done[u] || busy[u]) continue;
       busy[u] = 1; running++;
@@ -111,6 +109,8 @@ window.VPRE = (function () {
   }
   [].forEach.call(document.querySelectorAll('.cu-tab'), function (t) { t.onclick = function () { setDs(t.dataset.ds); }; });
   setDs('tech');
+  /* then everything else, at the back of the queue */
+  VPRE.want(SC.n3d.concat(SC.tech).map(function (x) { return B + x[0] + '.mp4'; }));
 })();
 </script>
 
@@ -214,5 +214,7 @@ window.VPRE = (function () {
   }
   [].forEach.call(document.querySelectorAll('.fc-tab'), function (t) { t.onclick = function () { setDs(t.dataset.ds); }; });
   setDs('n3d'); requestAnimationFrame(draw);
+  /* then every other scene and baseline, at the back of the queue */
+  ['n3d', 'tech'].forEach(function (d) { MS.forEach(function (m) { SC[d].forEach(function (x) { VPRE.want([BASE + m + '/' + x[0] + '.mp4']); }); }); });
 })();
 </script>
