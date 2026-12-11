@@ -56,8 +56,36 @@
 </div>
 
 <script>
+/* Video prefetcher: download likely-next videos in the background and play them from memory */
+window.VPRE = (function () {
+  var done = {}, busy = {}, queue = [], running = 0, MAX = 2;
+  var c = navigator.connection || {};
+  var off = c.saveData || /(^|-)2g|3g/.test(c.effectiveType || '');
+  function pump() {
+    while (!off && running < MAX && queue.length) {
+      var u = queue.shift();
+      if (done[u] || busy[u]) continue;
+      busy[u] = 1; running++;
+      fetch(u).then(function (r) { return r.ok ? r.blob() : null; })
+        .then((function (u) { return function (b) { if (b) done[u] = URL.createObjectURL(b); }; })(u))
+        .catch(function () {})
+        .then((function (u) { return function () { delete busy[u]; running--; pump(); }; })(u));
+    }
+  }
+  return {
+    src: function (u) { return done[u] || u; },
+    want: function (urls, first) {
+      urls = urls.filter(function (u) { return !done[u] && !busy[u]; });
+      queue = first ? urls.concat(queue) : queue.concat(urls);
+      if (document.readyState === 'complete') pump(); else window.addEventListener('load', pump, { once: true });
+    }
+  };
+})();
+</script>
+
+<script>
 (function () {
-  var B = 'https://huggingface.co/datasets/young0tete/blog-media/resolve/main/project_page/dsd-gs/crop/';
+  var B = 'https://hyt-media.github.io/project_media1/dsd-gs/crop/';
   var SC = {
     n3d: [['01_flame_steak', 'Flame Steak'], ['03_flame_steak', 'Flame Steak (2)'], ['02_sear_steak', 'Sear Steak'],
           ['04_coffee_martini', 'Coffee Martini'], ['05_cook_spinach', 'Cook Spinach']],
@@ -66,7 +94,7 @@
   var DSN = { n3d: 'Neural 3D', tech: 'Technicolor' };
   var v = document.getElementById('cu-video'), box = document.getElementById('cu-scenes'), cap = document.getElementById('cu-caption'), ds = 'n3d';
   function load(x) {
-    v.src = B + x[0] + '.mp4'; v.load(); var p = v.play(); if (p && p.catch) p.catch(function () {});
+    v.src = VPRE.src(B + x[0] + '.mp4'); v.load(); var p = v.play(); if (p && p.catch) p.catch(function () {});
     cap.textContent = x[1] + ' (' + DSN[ds] + ').';
     [].forEach.call(box.children, function (b) { b.classList.toggle('active', b.dataset.s === x[0]); });
   }
@@ -76,8 +104,10 @@
     SC[d].forEach(function (x) {
       var b = document.createElement('button'); b.className = 'vc-scene'; b.textContent = x[1]; b.dataset.s = x[0];
       b.onclick = function () { load(x); }; box.appendChild(b);
+      b.onmouseenter = function () { VPRE.want([B + x[0] + '.mp4'], true); };
     });
     load(SC[d][d === 'tech' ? 1 : 0]);
+    VPRE.want(SC[d].map(function (x) { return B + x[0] + '.mp4'; }));
   }
   [].forEach.call(document.querySelectorAll('.cu-tab'), function (t) { t.onclick = function () { setDs(t.dataset.ds); }; });
   setDs('tech');
@@ -109,7 +139,7 @@
 
 <script>
 (function () {
-  var BASE = 'https://huggingface.co/datasets/young0tete/blog-media/resolve/main/project_page/dsd-gs/compare3/';
+  var BASE = 'https://hyt-media.github.io/project_media1/dsd-gs/compare3/';
   var SC = {
     n3d: [['coffee_martini', 'Coffee Martini'], ['cook_spinach', 'Cook Spinach'], ['cut_roasted_beef', 'Cut Roasted Beef'],
           ['flame_salmon_1', 'Flame Salmon'], ['flame_steak', 'Flame Steak'], ['sear_steak', 'Sear Steak']],
@@ -155,7 +185,10 @@
   function load() {
     loading.style.display = 'flex';
     var t = vid.currentTime || 0, keep = vid.dataset.scene === scene[0];
-    vid.src = BASE + method + '/' + scene[0] + '.mp4'; vid.dataset.scene = scene[0]; vid.load();
+    vid.src = VPRE.src(BASE + method + '/' + scene[0] + '.mp4'); vid.dataset.scene = scene[0]; vid.load();
+    /* next likely picks: other baselines for this scene, then this baseline for other scenes */
+    VPRE.want(MS.map(function (m) { return BASE + m + '/' + scene[0] + '.mp4'; })
+      .concat(SC[ds].map(function (x) { return BASE + method + '/' + x[0] + '.mp4'; })), true);
     if (keep) vid.addEventListener('loadedmetadata', function f() { vid.currentTime = t; vid.removeEventListener('loadedmetadata', f); });
     var p = vid.play(); if (p && p.catch) p.catch(function () {});
     rlab.textContent = method;
@@ -167,6 +200,7 @@
   MS.forEach(function (m) {
     var b = document.createElement('button'); b.className = 'vc-scene'; b.textContent = 'vs. ' + m; b.dataset.m = m;
     b.onclick = function () { method = m; load(); }; mbox.appendChild(b);
+    b.onmouseenter = function () { VPRE.want([BASE + m + '/' + scene[0] + '.mp4'], true); };
   });
   function setDs(d) {
     ds = d; sbox.innerHTML = '';
@@ -174,6 +208,7 @@
     SC[d].forEach(function (x) {
       var b = document.createElement('button'); b.className = 'vc-scene'; b.textContent = x[1]; b.dataset.s = x[0];
       b.onclick = function () { scene = x; load(); }; sbox.appendChild(b);
+      b.onmouseenter = function () { VPRE.want([BASE + method + '/' + x[0] + '.mp4'], true); };
     });
     scene = SC[d][4]; load();
   }
