@@ -216,6 +216,8 @@ img.emoji { height: 1em; width: 1em; vertical-align: -0.1em; }
   max-height: 100%;
   object-fit: contain;
 }
+.modal-dyn-img.is-preview { filter: blur(3px); }
+.modal-dyn-img { transition: filter .25s ease; }
 .modal-dyn-placeholder {
   position: absolute;
   inset: 0;
@@ -522,6 +524,8 @@ var galleryData = [
           {% if img_url_s != "" %}
         imgs.push({
           url:         {{ img_url_s | relative_url | jsonify }},
+          full:        {{ img.full  | default: "" | jsonify }},
+          video:       {{ img.video | default: "" | jsonify }},
           youtube:     "",
           date:        {{ img.date        | default: "" | jsonify }},
           location:    {{ img.location    | default: "" | jsonify }},
@@ -611,11 +615,25 @@ window.galleryData = galleryData;
       iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
       iframe.setAttribute('allowfullscreen', '');
       imgPanel.insertBefore(iframe, imgPanel.firstChild);
+    } else if (imgObj.video) {
+      var vid = document.createElement('video');
+      vid.className = 'modal-dyn-img';
+      vid.controls = true; vid.playsInline = true; vid.preload = 'metadata';
+      if (src) vid.poster = src;
+      vid.src = imgObj.video;
+      imgPanel.insertBefore(vid, imgPanel.firstChild);
     } else if (src) {
+      /* Show the small thumbnail at once, then swap in the full-size image */
       var img = document.createElement('img');
       img.className = 'modal-dyn-img';
       img.src = src;
       imgPanel.insertBefore(img, imgPanel.firstChild);
+      if (imgObj.full) {
+        img.classList.add('is-preview');
+        var full = loadFull(imgObj.full);
+        var swap = function () { if (img.parentNode) { img.src = imgObj.full; img.classList.remove('is-preview'); } };
+        if (full.complete && full.naturalWidth) swap(); else full.addEventListener('load', swap, { once: true });
+      }
     } else {
       var ph = document.createElement('div');
       ph.className = 'modal-dyn-placeholder';
@@ -628,7 +646,17 @@ window.galleryData = galleryData;
       d.classList.toggle('active', i === idx);
     });
     renderLocal(imgObj);
+    prefetchFull(curImages[idx + 1]);
+    prefetchFull(curImages[idx - 1]);
   }
+
+  /* Full-size images live on a slower host: start loading them early */
+  var fullCache = {};
+  function loadFull(url) {
+    if (!fullCache[url]) { var im = new Image(); im.decoding = 'async'; im.src = url; fullCache[url] = im; }
+    return fullCache[url];
+  }
+  function prefetchFull(o) { if (o && o.full) loadFull(o.full); }
 
   function buildDots(n) {
     modalDots.innerHTML = '';
@@ -651,6 +679,12 @@ window.galleryData = galleryData;
   }
 
   document.querySelectorAll('.gallery-card').forEach(function (card) {
+    var warm = function () {
+      var d = galleryData[parseInt(card.getAttribute('data-index'), 10)];
+      if (d && d.images) { prefetchFull(d.images[0]); prefetchFull(d.images[1]); }
+    };
+    card.addEventListener('mouseenter', warm, { once: true });
+    card.addEventListener('touchstart', warm, { once: true, passive: true });
     card.addEventListener('click', function (e) {
       e.stopPropagation();
       if (isOpen) return;
