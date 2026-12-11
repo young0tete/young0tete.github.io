@@ -58,9 +58,9 @@
 <script>
 /* Video prefetcher: download likely-next videos in the background and play them from memory */
 window.VPRE = (function () {
-  var done = {}, busy = {}, queue = [], running = 0, MAX = 2;
+  var done = {}, busy = {}, queue = [], running = 0, MAX = 2, open = false;
   function pump() {
-    while (running < MAX && queue.length) {
+    while (open && running < MAX && queue.length) {
       var u = queue.shift();
       if (done[u] || busy[u]) continue;
       busy[u] = 1; running++;
@@ -72,10 +72,20 @@ window.VPRE = (function () {
   }
   return {
     src: function (u) { return done[u] || u; },
+    /* start only after the videos shown by default have loaded (or after 10 s) */
+    gate: function (vids) {
+      var left = vids.length, go = function () { if (!open) { open = true; pump(); } };
+      vids.forEach(function (v) {
+        var ok = function () { v.removeEventListener('canplaythrough', ok); if (--left <= 0) go(); };
+        if (v.readyState >= 4) ok(); else v.addEventListener('canplaythrough', ok);
+      });
+      setTimeout(go, 10000);
+    },
+    skip: function (u) { done[u] = done[u] || u; },
     want: function (urls, first) {
       urls = urls.filter(function (u) { return !done[u] && !busy[u]; });
       queue = first ? urls.concat(queue) : queue.concat(urls);
-      if (document.readyState === 'complete') pump(); else window.addEventListener('load', pump, { once: true });
+      pump();
     }
   };
 })();
@@ -105,12 +115,13 @@ window.VPRE = (function () {
       b.onmouseenter = function () { VPRE.want([B + x[0] + '.mp4'], true); };
     });
     load(SC[d][d === 'tech' ? 1 : 0]);
-    VPRE.want(SC[d].map(function (x) { return B + x[0] + '.mp4'; }));
   }
   [].forEach.call(document.querySelectorAll('.cu-tab'), function (t) { t.onclick = function () { setDs(t.dataset.ds); }; });
   setDs('tech');
-  /* then everything else, at the back of the queue */
-  VPRE.want(SC.n3d.concat(SC.tech).map(function (x) { return B + x[0] + '.mp4'; }));
+  /* queue order 1: all close-up videos (current dataset first) */
+  VPRE.skip(v.src);
+  VPRE.want(SC.tech.concat(SC.n3d).map(function (x) { return B + x[0] + '.mp4'; }));
+  window.CU_VIDEO = v;
 })();
 </script>
 
@@ -182,12 +193,12 @@ window.VPRE = (function () {
   stage.addEventListener('pointermove', function (e) { if (drag) move(at(e)); });
   stage.addEventListener('pointerup', function () { drag = 0; });
 
-  function load() {
+  function load(user) {
     loading.style.display = 'flex';
     var t = vid.currentTime || 0, keep = vid.dataset.scene === scene[0];
     vid.src = VPRE.src(BASE + method + '/' + scene[0] + '.mp4'); vid.dataset.scene = scene[0]; vid.load();
     /* next likely picks: other baselines for this scene, then this baseline for other scenes */
-    VPRE.want(MS.map(function (m) { return BASE + m + '/' + scene[0] + '.mp4'; })
+    if (user) VPRE.want(MS.map(function (m) { return BASE + m + '/' + scene[0] + '.mp4'; })
       .concat(SC[ds].map(function (x) { return BASE + method + '/' + x[0] + '.mp4'; })), true);
     if (keep) vid.addEventListener('loadedmetadata', function f() { vid.currentTime = t; vid.removeEventListener('loadedmetadata', f); });
     var p = vid.play(); if (p && p.catch) p.catch(function () {});
@@ -199,7 +210,7 @@ window.VPRE = (function () {
   vid.addEventListener('canplay', function () { loading.style.display = 'none'; });
   MS.forEach(function (m) {
     var b = document.createElement('button'); b.className = 'vc-scene'; b.textContent = 'vs. ' + m; b.dataset.m = m;
-    b.onclick = function () { method = m; load(); }; mbox.appendChild(b);
+    b.onclick = function () { method = m; load(true); }; mbox.appendChild(b);
     b.onmouseenter = function () { VPRE.want([BASE + m + '/' + scene[0] + '.mp4'], true); };
   });
   function setDs(d) {
@@ -207,14 +218,19 @@ window.VPRE = (function () {
     [].forEach.call(document.querySelectorAll('.fc-tab'), function (t) { t.classList.toggle('active', t.dataset.ds === d); });
     SC[d].forEach(function (x) {
       var b = document.createElement('button'); b.className = 'vc-scene'; b.textContent = x[1]; b.dataset.s = x[0];
-      b.onclick = function () { scene = x; load(); }; sbox.appendChild(b);
+      b.onclick = function () { scene = x; load(true); }; sbox.appendChild(b);
       b.onmouseenter = function () { VPRE.want([BASE + method + '/' + x[0] + '.mp4'], true); };
     });
-    scene = SC[d][4]; load();
+    scene = SC[d][4]; load(started);
   }
   [].forEach.call(document.querySelectorAll('.fc-tab'), function (t) { t.onclick = function () { setDs(t.dataset.ds); }; });
-  setDs('n3d'); requestAnimationFrame(draw);
-  /* then every other scene and baseline, at the back of the queue */
-  ['n3d', 'tech'].forEach(function (d) { MS.forEach(function (m) { SC[d].forEach(function (x) { VPRE.want([BASE + m + '/' + x[0] + '.mp4']); }); }); });
+  var started = false;
+  setDs('n3d'); started = true; requestAnimationFrame(draw);
+  /* queue order 2: comparison videos - other baselines of the default scene, then each baseline across scenes */
+  VPRE.skip(vid.src);
+  var cq = MS.map(function (m) { return BASE + m + '/' + scene[0] + '.mp4'; });
+  ['n3d', 'tech'].forEach(function (d) { MS.forEach(function (m) { SC[d].forEach(function (x) { cq.push(BASE + m + '/' + x[0] + '.mp4'); }); }); });
+  VPRE.want(cq);
+  VPRE.gate([window.CU_VIDEO, vid]);
 })();
 </script>
